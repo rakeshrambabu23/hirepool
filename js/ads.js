@@ -1,3 +1,4 @@
-// Ad loads in the top slot, only on the jobs subdomain (keeps main-site logins out of the ad script's reach).
-if(location.hostname.startsWith("jobs.")){
- const s=document.createElement("script");s.dataset.zone="12537373";s.src="https://nap5k.com/tag.min.js";s.async=true;document.getElementById("adtop").appendChild(s)}
+// Ad runs in a sandboxed frame (no allow-same-origin), so it cannot read logins saved by this site.
+const f=document.createElement("iframe");f.src="ad.html";f.title="Advertisement";
+f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+f.style.cssText="width:100%;max-width:728px;height:100px;border:0";document.getElementById("adtop").appendChild(f);
