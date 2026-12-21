@@ -1,3 +1,4 @@
-// Public job pages only. Skipped when this browser holds an agency/admin login.
-if(!Object.keys(localStorage).some(k=>/^sb-.*-auth-token/.test(k))){
- const s=document.createElement("script");s.dataset.zone="12537373";s.src="https://nap5k.com/tag.min.js";s.async=true;document.body.appendChild(s)}
+// 300x250 banner at the top of public job pages, in a sandboxed frame so it cannot read site logins.
+const f=document.createElement("iframe");f.src="ad.html";f.title="Advertisement";f.width=300;f.height=250;f.scrolling="no";
+f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+f.style.cssText="display:block;border:0;margin:0 auto 24px";document.querySelector("main").prepend(f);
