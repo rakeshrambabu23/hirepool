@@ -4,7 +4,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; frame-src https://regal-hamster-152231.netlify.app; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
 /dashboard*
   X-Robots-Tag: noindex, nofollow
@@ -23,15 +23,3 @@
 
 /reset*
   X-Robots-Tag: noindex, nofollow
-
-/ad
-  ! X-Frame-Options
-  ! Content-Security-Policy
-  X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox
-
-/ad.html
-  ! X-Frame-Options
-  ! Content-Security-Policy
-  X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox
