@@ -24,12 +24,14 @@
 /reset*
   X-Robots-Tag: noindex, nofollow
 
-  /ad
+/ad
   ! X-Frame-Options
   ! Content-Security-Policy
   X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox
 
 /ad.html
   ! X-Frame-Options
   ! Content-Security-Policy
   X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox
