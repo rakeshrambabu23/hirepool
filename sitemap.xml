@@ -2,4 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hirepool.online/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://hirepool.online/signup</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hirepool.online/find-jobs.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hirepool.online/job.html?id=8a6a09b4-e440-463f-a87f-7deb036d9117</loc></url>
 </urlset>
