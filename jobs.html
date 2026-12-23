@@ -1,1 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>HirePool - Jobs</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/dashboard.css"></head><body data-page="jobs"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/data.js"></script><script src="js/app.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job | HirePool</title><meta name="description" content="NDT, software and other job openings on HirePool."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/home.css"><style>
+.jw{max-width:1000px;margin:0 auto}.back{color:var(--blue);font-weight:700;font-size:14px}
+.jh{padding:28px 0;border-bottom:1px solid var(--line)}.jh h1{font-size:clamp(28px,4.5vw,46px);margin:12px 0 8px;overflow-wrap:anywhere}.jh p{margin:0;color:var(--mut)}
+.jg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding-top:28px;align-items:start}
+.jd{white-space:pre-wrap;overflow-wrap:anywhere}
+.js{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.js dl{margin:0 0 18px}.js dt{font-size:13px;color:var(--mut)}.js dd{margin:0 0 12px;font-weight:700}
+.js .btn{width:100%;justify-content:center;margin-top:8px}
+@media(max-width:760px){.jg{grid-template-columns:minmax(0,1fr)}.js{position:static}}
+.back{color:var(--ink);text-transform:uppercase}
+.jh{border:0}.jh h1{text-transform:uppercase;margin:0 0 8px}.jh p{font-size:19px;font-weight:500}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tags span{border:1.5px solid var(--ink);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.jg>section,.js{background:var(--card);border:2px solid var(--ink);border-radius:0;padding:32px}
+.jg h3{text-transform:uppercase;margin-bottom:18px}
+.js .btn{border-radius:0;background:var(--ink);color:#fff;border:2px solid var(--ink)}.js .btn.o{background:transparent;color:var(--ink)}
+@media(max-width:760px){.jg>section,.js{padding:20px}}
+</style></head><body>
+<nav><div class="wrap"><a href="https://hirepool.online/" class="logo">Hire<i>Pool</i></a><a href="find-jobs.html" class="btn o">All jobs</a></div></nav>
+<main class="wrap" style="padding-top:110px;padding-bottom:70px;min-height:100vh"><div id="j" class="jw">Loading job...</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/data.js"></script><script src="js/postings.js"></script><script src="js/ads.js"></script>
+<script>
+(async()=>{const box=document.getElementById("j");
+const {data:o}=await sb.from("openings").select("*").eq("id",new URLSearchParams(location.search).get("id")||"").eq("status","Open").maybeSingle();
+if(!o||(o.last_date&&o.last_date<today()))return box.innerHTML='<h3>This job is closed or the link is wrong</h3><p><a href="find-jobs.html">See open jobs</a></p>';
+document.title=o.title+" | HirePool";const a=o.apply_to;
+const href=/^https:/i.test(a)?a:a[0]=="+"?"tel:"+a:"mailto:"+a+"?subject="+encodeURIComponent("Application: "+o.title);
+const facts=[["Location",o.location],["Experience",o.experience],["Salary",o.salary],["Apply before",o.last_date&&new Date(o.last_date).toLocaleDateString("en-IN",{dateStyle:"medium"})]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${pEsc(v)}</dd>`).join("");
+box.innerHTML=`<a class="back" href="find-jobs.html">← All jobs</a><header class="jh"><h1>${pEsc(o.title)}</h1><p>${pEsc([o.company,o.location].filter(Boolean).join(" · "))}</p><div class="tags">${[o.category,o.experience].filter(Boolean).map(t=>`<span>${pEsc(t)}</span>`).join("")}</div></header><div class="jg"><section><h3 style="margin-bottom:14px">About this role</h3><div class="jd">${pEsc(o.description)}</div></section><aside class="js"><h3>Job details</h3><dl>${facts}</dl><a class="btn" target="_blank" rel="noopener" href="${pEsc(href)}">${a[0]=="+"?"Call now":"Apply now"}</a><button class="btn o" id="sh">Copy job link</button></aside></div>`;
+document.getElementById("sh").onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent="Link copied"};
+})();
+</script></body></html>
